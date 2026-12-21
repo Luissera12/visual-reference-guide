@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowUpRight, Check, Clock3, FileText, RefreshCw, X } from "lucide-react";
 import { Link } from "../wasp/router";
 import {
   getAnalysisCoverage,
@@ -96,7 +97,7 @@ export function AnalysesPage() {
         {rows.length === 0 ? (
           <EmptyState title="Nenhuma análise nesta empresa." />
         ) : (
-          <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
             {rows.map((run) => {
               const output = run.output as {
                 summary?: string;
@@ -113,69 +114,86 @@ export function AnalysesPage() {
               return (
                 <SectionCard
                   key={run.id}
-                  className="flex h-full flex-col gap-5 border border-border/70 p-5 sm:p-6"
+                  className="analysis-card group flex h-full flex-col gap-0 overflow-hidden border border-border bg-card p-0 dark:bg-card"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-5 pt-4">
                     <Badge
                       variant={statusVariant(run.status)}
-                      className="h-6 max-w-full px-2.5 text-xs tracking-normal"
+                      className="analysis-status h-6 w-fit max-w-full gap-1.5 border-current/10 px-2 text-[11px] font-medium tracking-normal"
                     >
+                      {run.status === "SUCCEEDED" ? <Check aria-hidden="true" className="size-3" strokeWidth={2.5} /> : run.status === "FAILED" ? <X aria-hidden="true" className="size-3" /> : <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />}
                       {statusLabel(run.status)}
                     </Badge>
                     <time
                       dateTime={new Date(run.createdAt).toISOString()}
-                      className="text-muted-foreground text-xs tabular-nums"
+                      className="flex shrink-0 items-center gap-1.5 text-[11px] tabular-nums text-muted-foreground"
                     >
+                      <Clock3 aria-hidden="true" className="size-3 opacity-70" />
                       {when}
                     </time>
                   </div>
-                  <p className="min-w-0 flex-1 break-words text-sm leading-6 text-pretty text-foreground">
-                    {output?.summary ?? run.notEvaluableReason ?? "Sem resumo."}
-                  </p>
-                  <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-border/70 pt-4">
-                    <div className="min-w-0">
-                      <dt className="text-muted-foreground text-xs">Nota</dt>
-                      <dd className="mt-1 break-words text-base font-semibold tabular-nums">
-                        {output?.overallScore ?? "desconhecida"}
+                  <div className="min-w-0 flex-1 px-5 pb-4 pt-4">
+                    <p className="mb-1.5 text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">Resumo da análise</p>
+                    <p className="min-h-20 break-words text-[13px] leading-[1.65] text-pretty text-foreground">
+                      {output?.summary ?? run.notEvaluableReason ?? "Sem resumo."}
+                    </p>
+                  </div>
+                  <dl className="mx-5 mb-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 rounded-lg border border-primary/10 bg-primary/5 px-3 py-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <dd className="relative size-12 shrink-0 text-primary">
+                        <svg aria-hidden="true" viewBox="0 0 48 48" className="size-full -rotate-90" fill="none">
+                          <circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="3" className="opacity-15" />
+                          {output?.overallScore != null ? <circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="125.664" strokeDashoffset={125.664 * (1 - Math.max(0, Math.min(10, output.overallScore)) / 10)} /> : null}
+                        </svg>
+                        <span className="absolute inset-0 flex items-center justify-center text-base font-semibold tabular-nums">{output?.overallScore ?? <span aria-label="Nota desconhecida">—</span>}</span>
                       </dd>
+                      <div className="min-w-0">
+                        <dt className="text-[11px] font-medium text-muted-foreground">Nota</dt>
+                        {output?.overallScore == null ? <span className="mt-0.5 text-[11px] text-muted-foreground">desconhecida</span> : null}
+                      </div>
                     </div>
                     {output?.confidence != null ? (
-                      <div className="min-w-0">
-                        <dt className="text-muted-foreground text-xs">Confiança</dt>
-                        <dd className="mt-1 text-base font-semibold tabular-nums">
+                      <div className="min-w-0 border-l border-primary/15 pl-3">
+                        <dt className="text-[11px] font-medium text-muted-foreground">Confiança</dt>
+                        <dd className="mt-0.5 text-sm font-semibold text-foreground tabular-nums">
                           {output.confidence}
+                          <div aria-hidden="true" className="mt-2 h-1 overflow-hidden rounded-full bg-primary/15">
+                            <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(0, Math.min(1, output.confidence)) * 100}%` }} />
+                          </div>
                         </dd>
                       </div>
                     ) : null}
-                    <div className="min-w-0">
-                      <dt className="text-muted-foreground text-xs">Evidências</dt>
-                      <dd className="mt-1 text-sm font-medium tabular-nums">
-                        {run.evidenceMessageIds.length}
-                      </dd>
+                  </dl>
+                  <dl className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pb-4 text-[11px]">
+                    <div className="flex items-center gap-1.5 rounded-md border border-border/70 bg-muted/40 px-2 py-1">
+                      <FileText aria-hidden="true" className="size-3 text-muted-foreground" />
+                      <dd className="font-semibold text-foreground tabular-nums">{run.evidenceMessageIds.length}</dd>
+                      <dt className="text-muted-foreground">Evidências</dt>
                     </div>
-                    <div className="min-w-0">
-                      <dt className="text-muted-foreground text-xs">Custo da execução</dt>
-                      <dd className="mt-1 break-words text-sm font-medium tabular-nums">
+                    <div className="min-w-0 text-muted-foreground">
+                      <dt className="sr-only">Custo da execução</dt>
+                      <dd className="break-words tabular-nums">
                         {run.usage
                           ? costLabel(run.usage.costAmount, run.usage.costKnown)
                           : "sem uso registrado"}
                       </dd>
                     </div>
                   </dl>
-                  <div className="mt-auto flex flex-wrap gap-2 border-t border-border/70 pt-4">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-muted/20 px-5 py-3">
                     <Button
                       asChild
-                      variant="outline"
+                      variant="default"
                       size="sm"
-                      className="border-primary/30 text-primary hover:bg-primary/10 hover:text-primary"
+                      className="analysis-monitor gap-2 rounded-md bg-primary px-3 text-primary-foreground shadow-none hover:bg-primary/90 focus-visible:ring-primary active:scale-[0.98]"
                     >
-                      <Link to={routes.MonitorRoute.to}>Abrir no Monitor</Link>
+                      <Link to={routes.MonitorRoute.to}>Abrir no Monitor <ArrowUpRight aria-hidden="true" className="size-3.5 transition-transform motion-reduce:transition-none group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
                     </Button>
                     {hasPermission("analysis:manage") ? (
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="ghost"
                         size="sm"
+                        className="gap-1.5 px-2 text-muted-foreground hover:bg-primary/8 hover:text-primary focus-visible:ring-primary active:scale-[0.98]"
                         disabled={pendingSessionId === run.serviceSessionId}
                         onClick={async () => {
                           if (pendingSessionId) return;
@@ -201,6 +219,7 @@ export function AnalysesPage() {
                           }
                         }}
                       >
+                        <RefreshCw aria-hidden="true" className={`size-3.5 ${pendingSessionId === run.serviceSessionId ? "animate-spin motion-reduce:animate-none" : ""}`} />
                         Reanalisar
                       </Button>
                     ) : null}
