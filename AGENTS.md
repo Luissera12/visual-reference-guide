@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - `src/dashgerencial/` mirrors the DashGerencial (Wasp) source tree for visual preview only; `wasp/`, `tenant/` and `AccessDeniedPage` there are stand-ins with sample data, so page files stay copy-compatible with the real project except for import paths. Why: the real app is not in this repo.
+- Alertas preview adapters must return no invented records or configuration and must reject writes; delivery keeps the original Wasp operations and contract validation. Why: this repository has no live DashGerencial connection.
