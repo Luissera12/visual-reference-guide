@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlertasRouteImport } from './routes/alertas'
 import { Route as AnalisesRouteImport } from './routes/analises'
+import { Route as ExclusoesRouteImport } from './routes/exclusoes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const AnalisesRoute = AnalisesRouteImport.update({
   path: '/analises',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExclusoesRoute = ExclusoesRouteImport.update({
+  id: '/exclusoes',
+  path: '/exclusoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alertas': typeof AlertasRoute
   '/analises': typeof AnalisesRoute
+  '/exclusoes': typeof ExclusoesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alertas': typeof AlertasRoute
   '/analises': typeof AnalisesRoute
+  '/exclusoes': typeof ExclusoesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/alertas': typeof AlertasRoute
   '/analises': typeof AnalisesRoute
+  '/exclusoes': typeof ExclusoesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/alertas' | '/analises'
+  fullPaths: '/' | '/alertas' | '/analises' | '/exclusoes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/alertas' | '/analises'
-  id: '__root__' | '/' | '/alertas' | '/analises'
+  to: '/' | '/alertas' | '/analises' | '/exclusoes'
+  id: '__root__' | '/' | '/alertas' | '/analises' | '/exclusoes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlertasRoute: typeof AlertasRoute
   AnalisesRoute: typeof AnalisesRoute
+  ExclusoesRoute: typeof ExclusoesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalisesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exclusoes': {
+      id: '/exclusoes'
+      path: '/exclusoes'
+      fullPath: '/exclusoes'
+      preLoaderRoute: typeof ExclusoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertasRoute: AlertasRoute,
   AnalisesRoute: AnalisesRoute,
+  ExclusoesRoute: ExclusoesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
