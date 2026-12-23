@@ -1,6 +1,6 @@
 # Trabalho atual
 
-- [x] Repaginar Alertas e configuração mantendo os contratos originais.
-- [x] Repaginar Exclusões preservando campos, permissões, consultas e ações.
-- [x] Conferir estados vazio e preenchido, temas e responsividade.
-- [x] Entregar o arquivo atualizado para o DashGerencial.
+- [x] Repaginar Conhecimento preservando instruções, pesos, versões e aprovações.
+- [x] Disponibilizar a tela na prévia sem versões inventadas ou gravações reais.
+- [x] Conferir versões e propostas preenchidas em testes, temas e celular na prévia.
+- [x] Entregar os arquivos atualizados para o DashGerencial.
