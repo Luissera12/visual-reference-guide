@@ -14,6 +14,7 @@ import { Route as AlertasRouteImport } from './routes/alertas'
 import { Route as AnalisesRouteImport } from './routes/analises'
 import { Route as ConhecimentoRouteImport } from './routes/conhecimento'
 import { Route as ExclusoesRouteImport } from './routes/exclusoes'
+import { Route as MidiaRouteImport } from './routes/midia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const ExclusoesRoute = ExclusoesRouteImport.update({
   path: '/exclusoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MidiaRoute = MidiaRouteImport.update({
+  id: '/midia',
+  path: '/midia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/analises': typeof AnalisesRoute
   '/conhecimento': typeof ConhecimentoRoute
   '/exclusoes': typeof ExclusoesRoute
+  '/midia': typeof MidiaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/analises': typeof AnalisesRoute
   '/conhecimento': typeof ConhecimentoRoute
   '/exclusoes': typeof ExclusoesRoute
+  '/midia': typeof MidiaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,14 +70,22 @@ export interface FileRoutesById {
   '/analises': typeof AnalisesRoute
   '/conhecimento': typeof ConhecimentoRoute
   '/exclusoes': typeof ExclusoesRoute
+  '/midia': typeof MidiaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/alertas' | '/analises' | '/conhecimento' | '/exclusoes'
+  fullPaths:
+    '/' | '/alertas' | '/analises' | '/conhecimento' | '/exclusoes' | '/midia'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/alertas' | '/analises' | '/conhecimento' | '/exclusoes'
+  to: '/' | '/alertas' | '/analises' | '/conhecimento' | '/exclusoes' | '/midia'
   id:
-    '__root__' | '/' | '/alertas' | '/analises' | '/conhecimento' | '/exclusoes'
+    | '__root__'
+    | '/'
+    | '/alertas'
+    | '/analises'
+    | '/conhecimento'
+    | '/exclusoes'
+    | '/midia'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -78,6 +94,7 @@ export interface RootRouteChildren {
   AnalisesRoute: typeof AnalisesRoute
   ConhecimentoRoute: typeof ConhecimentoRoute
   ExclusoesRoute: typeof ExclusoesRoute
+  MidiaRoute: typeof MidiaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExclusoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/midia': {
+      id: '/midia'
+      path: '/midia'
+      fullPath: '/midia'
+      preLoaderRoute: typeof MidiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -126,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnalisesRoute: AnalisesRoute,
   ConhecimentoRoute: ConhecimentoRoute,
   ExclusoesRoute: ExclusoesRoute,
+  MidiaRoute: MidiaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -22,7 +22,16 @@ export const Route = createFileRoute("/exclusoes")({
   component: Index,
 });
 
-const tabs = ["Monitor", "Funil", "Análises", "Revisões", "Alertas", "Exclusões", "Conhecimento"];
+const tabs = [
+  "Monitor",
+  "Funil",
+  "Análises",
+  "Revisões",
+  "Alertas",
+  "Exclusões",
+  "Conhecimento",
+  "Mídia",
+];
 
 function Index() {
   const [dark, setDark] = useState(true);
@@ -52,7 +61,7 @@ function Index() {
         </div>
         <div className="border-border mt-2 flex gap-4 overflow-x-auto border-b px-4 text-xs sm:px-6">
           {tabs.map((tab) =>
-            tab === "Análises" || tab === "Alertas" || tab === "Conhecimento" ? (
+            tab === "Análises" || tab === "Alertas" || tab === "Conhecimento" || tab === "Mídia" ? (
               <Link
                 key={tab}
                 to={
@@ -60,7 +69,9 @@ function Index() {
                     ? "/conhecimento"
                     : tab === "Análises"
                       ? "/analises"
-                      : "/alertas"
+                      : tab === "Mídia"
+                        ? "/midia"
+                        : "/alertas"
                 }
                 className="text-muted-foreground shrink-0 pb-2"
               >
