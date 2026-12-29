@@ -33,3 +33,4 @@ use the editor.
 - Alertas preview adapters must return no invented records or configuration and must reject writes; delivery keeps the original Wasp operations and contract validation. Why: this repository has no live DashGerencial connection.
 - Conhecimento preview adapters return no invented versions or conversation proposals and reject writes; delivery retains original Wasp imports and evaluation criteria. Why: this project has no live DashGerencial connection.
 - Mídia preview adapters return no invented files, limits or processing configuration and reject text-reading actions; delivery keeps the original Wasp operations. Why: this repository has no live DashGerencial connection.
+- Página inicial preview uses local auth/router stand-ins and the supplied logo; delivery keeps the original Wasp auth, routes and navigation unchanged. Why: this repository has no live DashGerencial connection.
